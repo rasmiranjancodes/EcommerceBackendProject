@@ -1,0 +1,17 @@
+const allowRoles = (req, res, next) => {
+    if (!req.user) {
+        return res.status(401).json({
+            message: "User not authenticated",
+        });
+    }   
+
+    if (req.user.role === "admin" || req.user.role === "addmissionOfficer") {
+        next();
+    } else {
+        return res.status(403).json({
+            message: "Access denied",
+        });
+    }
+};
+
+module.exports = allowRoles;
